@@ -866,8 +866,8 @@ const visible = () => {
 
 /* mapa */
 const map = L.map('map', { zoomControl: false, attributionControl: false, zoomSnap: .25 }).setView([RP.lat, RP.lng], 16);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 }).addTo(map);
-L.control.attribution({ position: 'bottomright', prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+L.control.attribution({ position: 'bottomright', prefix: false }).addAttribution('© OpenStreetMap').addTo(map);
 const meM = L.marker([me.lat, me.lng], { icon: L.divIcon({ className: 'mkw', html: '<div class="me"></div>', iconSize: [0, 0] }), interactive: false, zIndexOffset: -500 }).addTo(map);
 const markers = new Map(); let route = null;
 
